@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- The same page as vi.html in Vietnamese: change both. Every number here is made up. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeterReader: take a photo of your meter, see what you’ll pay</title>
+<meta name="description" content="Take a photo of your water or electricity meter. The app reads the number and works out what you’ll pay. Free, for Android, no internet needed.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="vi" href="vi.html">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="water" viewBox="0 0 480 480">
+      <defs>
+        <clipPath id="window"><rect x="-23" y="-30" width="46" height="60" rx="5"/></clipPath>
+        <g id="dial">
+          <circle r="46" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+          <circle r="42.5" fill="none" stroke="#1d2b36" stroke-width="6" pathLength="100" stroke-dasharray="1 9" stroke-dashoffset=".5"/>
+          <g font-size="12.5" font-weight="600" fill="#1d2b36" text-anchor="middle" transform="translate(0 4.4)"><text y="-31">0</text><text x="18.2" y="-25.1">1</text><text x="29.5" y="-9.6">2</text><text x="29.5" y="9.6">3</text><text x="18.2" y="25.1">4</text><text y="31">5</text><text x="-18.2" y="25.1">6</text><text x="-29.5" y="9.6">7</text><text x="-29.5" y="-9.6">8</text><text x="-18.2" y="-25.1">9</text></g>
+        </g>
+        <path id="hand" fill="#c9302c" d="M0-39 5-12A13 13 0 1 1-5-12Z"/>
+      </defs>
+      <circle cx="240" cy="240" r="232" fill="#004b71"/>
+      <circle cx="240" cy="240" r="204" fill="#f6f8f9"/>
+      <g font-family="Flex, system-ui, sans-serif">
+        <g font-size="46" font-weight="600" fill="#1d2b36" text-anchor="middle">
+          <g transform="translate(128 150)"><rect x="-23" y="-30" width="46" height="60" rx="5" fill="#fff"/><g clip-path="url(#window)"><g><text y="16">0</text></g></g><rect x="-23" y="-30" width="46" height="60" rx="5" fill="none" stroke="#1d2b36" stroke-width="2.5"/></g>
+          <g transform="translate(180 150)"><rect x="-23" y="-30" width="46" height="60" rx="5" fill="#fff"/><g clip-path="url(#window)"><g><text y="16">0</text></g></g><rect x="-23" y="-30" width="46" height="60" rx="5" fill="none" stroke="#1d2b36" stroke-width="2.5"/></g>
+          <g transform="translate(232 150)"><rect x="-23" y="-30" width="46" height="60" rx="5" fill="#fff"/><g clip-path="url(#window)"><g style="transform:translateY(-60px)"><text y="16">0</text><text y="76">1</text></g></g><rect x="-23" y="-30" width="46" height="60" rx="5" fill="none" stroke="#1d2b36" stroke-width="2.5"/></g>
+          <g transform="translate(284 150)"><rect x="-23" y="-30" width="46" height="60" rx="5" fill="#fff"/><g clip-path="url(#window)"><g style="transform:translateY(-60px)"><text y="16">0</text><text y="76">1</text></g></g><rect x="-23" y="-30" width="46" height="60" rx="5" fill="none" stroke="#1d2b36" stroke-width="2.5"/></g>
+          <g transform="translate(336 150)"><rect x="-23" y="-30" width="46" height="60" rx="5" fill="#fff"/><g clip-path="url(#window)"><g style="transform:translateY(calc(-60px - 120px * var(--m)))"><text y="16">0</text><text y="76">1</text><text y="136">2</text><text y="196">3</text></g></g><rect x="-23" y="-30" width="46" height="60" rx="5" fill="none" stroke="#1d2b36" stroke-width="2.5"/></g>
+          <text x="388" y="161" font-size="28">m³</text>
+        </g>
+        <g font-size="14" font-weight="600" fill="#a32420" text-anchor="middle">
+          <text x="352" y="206">×0.1</text><text x="294" y="419">×0.01</text><text x="186" y="419">×0.001</text><text x="128" y="206">×0.0001</text>
+        </g>
+        <g transform="translate(352 260)"><use href="#dial"/><use href="#hand" style="transform:rotate(calc(214.7deg - 720deg * (1 - var(--m))))"/></g>
+        <g transform="translate(294 355)"><use href="#dial"/><use href="#hand" style="transform:rotate(calc(347.0deg - 1440deg * (1 - var(--m))))"/></g>
+        <g transform="translate(186 355)"><use href="#dial"/><use href="#hand" style="transform:rotate(calc(230.4deg - 2160deg * (1 - var(--m))))"/></g>
+        <g transform="translate(128 260)"><use href="#dial"/><use href="#hand" style="transform:rotate(calc(144.0deg - 2880deg * (1 - var(--m))))"/></g>
+      </g>
+    </symbol>
+    <symbol id="power" viewBox="0 0 480 480">
+      <rect x="50" y="22" width="380" height="436" rx="56" fill="#5c3f00"/><rect x="76" y="48" width="328" height="384" rx="34" fill="#fbf9f4"/>
+      <g font-family="Flex, system-ui, sans-serif" font-size="46" font-weight="600" text-anchor="middle"><text x="240" y="112" font-size="26" fill="#1d2b36">kWh</text>
+        <g transform="translate(110 172)"><rect x="-23" y="-30" width="46" height="60" rx="5" fill="#fff" stroke="#1d2b36" stroke-width="2.5"/><text y="16" fill="#1d2b36">0</text></g>
+        <g transform="translate(162 172)"><rect x="-23" y="-30" width="46" height="60" rx="5" fill="#fff" stroke="#1d2b36" stroke-width="2.5"/><text y="16" fill="#1d2b36">2</text></g>
+        <g transform="translate(214 172)"><rect x="-23" y="-30" width="46" height="60" rx="5" fill="#fff" stroke="#1d2b36" stroke-width="2.5"/><text y="16" fill="#1d2b36">6</text></g>
+        <g transform="translate(266 172)"><rect x="-23" y="-30" width="46" height="60" rx="5" fill="#fff" stroke="#1d2b36" stroke-width="2.5"/><text y="16" fill="#1d2b36">2</text></g>
+        <g transform="translate(318 172)"><rect x="-23" y="-30" width="46" height="60" rx="5" fill="#fff" stroke="#1d2b36" stroke-width="2.5"/><text y="16" fill="#1d2b36">3</text></g>
+        <g transform="translate(370 172)"><rect x="-23" y="-30" width="46" height="60" rx="5" fill="#fff" stroke="#c9302c" stroke-width="2.5"/><text y="16" fill="#c9302c">6</text></g>
+      </g>
+      <rect x="120" y="262" width="240" height="34" rx="8" fill="#e4dfd2"/><rect x="128" y="274" width="224" height="10" rx="5" fill="#9aa3a8"/><rect x="246" y="274" width="26" height="10" fill="#c9302c"/>
+      <path d="M252 326 216 380h24l-10 38 40-56h-26l8-36Z" fill="#e0a92e"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top" data-r="leave">
+  <div class="wide"><div class="name"><img src="icon.svg" width="38" height="38" alt="">MeterReader<nav aria-label="Language"><a href="index.html" lang="en" hreflang="en" aria-current="page">English</a><a href="vi.html" lang="vi" hreflang="vi">Tiếng Việt</a></nav></div></div>
+  <div class="wide hero">
+    <div class="say">
+      <h1>Take a photo of your meter, see what you’ll pay</h1>
+      <p class="lead">The app reads the number on your water or electricity meter, takes away the old one and does the math. No internet needed.</p>
+      <div class="buttons"><a class="go" href="https://github.com/phamngocduy98/MeterReader-app/releases/latest/download/MeterReader.apk">Get the app (Android)</a><a class="go quiet" href="#how">See an example</a></div>
+      <p class="note">Free, but it only reads two kinds of meter.</p>
+    </div>
+    <div class="stage">
+      <picture class="phone"><source srcset="month-dark.webp" media="(prefers-color-scheme: dark)"><img src="month-light.webp" width="600" height="845" alt="Home screen: 1,097,637 ₫ to pay for December, with the electricity and water used so far."></picture>
+      <div class="meters" role="img" aria-label="Drawings of a water meter and an electricity meter."><svg><use href="#water"/></svg><svg><use href="#power"/></svg></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="story" id="how">
+  <div class="pin wide">
+    <h2>For example, a water meter</h2>
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <ol>
+      <li class="full"><div><h3>Take a photo</h3><p>Water or electricity, the app can tell.</p>
+        <div class="see shoot"><svg role="img" aria-label="Drawing of a water meter. Its digits show 00113 and its red dials 5, 9, 6 and 4."><use href="#water"/></svg><div class="flash"></div><svg class="finder" viewBox="0 0 100 100" aria-hidden="true"><path d="M2 16V6a4 4 0 0 1 4-4h10M84 2h10a4 4 0 0 1 4 4v10M98 84v10a4 4 0 0 1-4 4H84M16 98H6a4 4 0 0 1-4-4V84"/></svg></div></div></li>
+      <li class="full"><div><h3>The app reads the number</h3><p>The black digits are whole m³, the red dials are the decimals. If a digit is wrong, fix it before you save.</p>
+        <div class="see"><svg class="photo" viewBox="40 84 400 346" role="img" aria-label="The photo of the meter. The app marks each black digit and each red dial that it reads."><rect x="40" y="84" width="400" height="346" fill="#9db3c0"/><use href="#water" width="480" height="480"/><g><rect class="mark" x="102" y="117" width="52" height="66" rx="8"/><rect class="mark" x="154" y="117" width="52" height="66" rx="8"/><rect class="mark" x="206" y="117" width="52" height="66" rx="8"/><rect class="mark" x="258" y="117" width="52" height="66" rx="8"/><rect class="mark" x="310" y="117" width="52" height="66" rx="8"/><circle class="mark" cx="352" cy="260" r="50"/><circle class="mark" cx="294" cy="355" r="50"/><circle class="mark" cx="186" cy="355" r="50"/></g><rect class="scan" x="40" y="84" width="400" height="5"/></svg>
+        <div class="number"><span>0</span><span>0</span><span>1</span><span>1</span><span>3</span><b>.</b><span class="part">5</span><span class="part">9</span><span class="part">6</span><small>m³</small></div></div></div></li>
+      <li class="full"><div><h3>That’s 60,000 ₫</h3><p>New number minus old number, times the price.</p>
+        <div class="see bill"><table class="sum">
+          <tr><th scope="row">New number</th><td>113.596 m³</td></tr>
+          <tr><th scope="row">Old number</th><td>111.596 m³</td></tr>
+          <tr><th scope="row">Used</th><td>2 m³</td></tr>
+          <tr><th scope="row">Price</th><td>30,000 ₫ per m³</td></tr>
+          <tr class="cost"><th scope="row">To pay</th><td id="cost">60,000 ₫</td></tr>
+        </table></div></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="full alt" data-r><div class="wide pair rise"><div><h2>Which days did you use a lot?</h2><p>Look by day, week or month. If you forget to take a photo one day, the app shares the use out evenly and draws that bar with stripes.</p></div><picture class="shot"><source srcset="use-dark.webp" media="(prefers-color-scheme: dark)"><img src="use-light.webp" width="600" height="515" alt="A bar for the electricity used on each of the last 14 days."></picture></div></section>
+
+<section class="full" data-r><div class="wide pair flip rise"><div><h2>More than last month?</h2><p>The app shows how much you used and at what price, so you can see where the total comes from. Type in your own price, or use the EVN household rates.</p><p>If you have several rooms, each one gets its own bill. The numbers on screen are rounded, so a calculator may give a slightly different total.</p></div><picture class="shot tall"><source srcset="bill-dark.webp" media="(prefers-color-scheme: dark)"><img src="bill-light.webp" width="600" height="735" alt="Bills of the last months, and how the bill of December was calculated."></picture></div></section>
+
+<section class="full alt" data-r><div class="wide pair rise"><div><h2>Your data stays on your phone</h2><p>The app can’t go online, so your photos and numbers don’t go anywhere. Updating is safe. But if you delete the app, everything in it is gone.</p></div>
+  <div class="keep" role="img" aria-label="Drawing of a phone that holds the photo, the number and the cost."><span style="--from:-9rem">Photo</span><span style="--from:9rem">113.596 m³</span><span style="--from:-9rem">60,000 ₫</span></div></div></section>
+
+<section class="get full" id="get"><div class="wide pair"><div><h2>Will it read your meter?</h2><dl><dt>Water</dt><dd>PDM 053-2012</dd><dt>Electricity</dt><dd>Pansong PDM 151-2012 (PS177)</dd></dl><p>Only these two. I’ve tried it on just one of each, so even if yours is the same model, I can’t promise it will work.</p></div>
+<div><h2>Install it</h2><p>You need Android 8 or newer and a 64-bit ARM phone. It’s not on the Play Store, so your phone will ask before it installs the app.</p><a class="go" href="https://github.com/phamngocduy98/MeterReader-app/releases/latest/download/MeterReader.apk">Download (about 50 MB)</a></div></div></section>
+</main>
+
+<script src="page.js"></script>
+
+</body>
+</html>
